@@ -1,0 +1,38 @@
+﻿@model List<Assignment1.Models.Event>
+
+@{
+    ViewData["Title"] = "Event Manager";
+}
+
+<h1>@ViewData["Title"]</h1><br />
+
+<a asp-controller="Events" asp-action="Create" class="btn btn-primary mb-3">Create Event</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Attendees</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ev in Model)
+        {
+            <tr>
+                <td>@ev.Title</td>
+                <td>@ev.Date.ToString("MMMM dd, yyyy")</td>
+                <td>@ev.Location</td>
+                <td>@ev.Attendees.Count</td>
+                <td>
+                    <a asp-controller="Events" asp-action="Details" asp-route-id="@ev.Id">Details</a> |
+                    <a asp-controller="Events" asp-action="Edit" asp-route-id="@ev.Id">Edit</a> |
+                    <a asp-controller="Events" asp-action="Delete" asp-route-id="@ev.Id">Delete</a> |
+                    <a asp-controller="Events" asp-action="ManageAttendees" asp-route-eventId="@ev.Id">Attendees</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

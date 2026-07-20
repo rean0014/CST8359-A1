@@ -1,0 +1,40 @@
+﻿@model Assignment1.Models.Event
+
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<h1>Edit Event</h1>
+
+<form asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label asp-for="Title">Title</label>
+        <input asp-for="Title" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description">Description</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Date">Date</label>
+        <input asp-for="Date" class="form-control" type="datetime-local" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Location">Location</label>
+        <input asp-for="Location" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label for="bannerImage">Banner Image</label>
+        @if (!string.IsNullOrEmpty(Model.BannerUrl))
+        {
+            <div class="mb-2">
+                <img src="@Model.BannerUrl" alt="Current Banner" style="max-height: 150px;" class="img-fluid" />
+                <p class="text-muted">Current banner image</p>
+            </div>
+        }
+        <input type="file" name="bannerImage" id="bannerImage" class="form-control" accept="image/*" />
+        <p class="text-muted">Leave empty to keep current banner</p>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-controller="Events" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary ms-2">Cancel</a>
+</form>

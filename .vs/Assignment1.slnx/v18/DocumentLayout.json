@@ -3,24 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\home\\manageattendees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\home\\manageattendees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\controllers\\eventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:controllers\\eventscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\home\\eventmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\home\\eventmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:data\\dbinitializer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\assignment1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:assignment1.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\events\\eventmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\events\\eventmanager.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\events\\manageattendees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\events\\manageattendees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\events\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\events\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|c:\\users\\bianca\\onedrive - algonquin college\\school\\spring 2026\\.net\\assignment1\\views\\events\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{2BBE11C9-8B68-399E-07AF-B0CB580D0532}|Assignment1.csproj|solutionrelative:views\\events\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -33,67 +45,112 @@
           "SelectedChildIndex": 2,
           "Children": [
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1481174328:0:{bf84ea66-d821-4dba-b1b1-2777d8574775}"
+            },
+            {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ManageAttendees.cshtml",
-              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Home\\ManageAttendees.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\ManageAttendees.cshtml",
-              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Home\\ManageAttendees.cshtml",
-              "RelativeToolTip": "Views\\Home\\ManageAttendees.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-06T19:07:01.049Z",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-07-20T05:27:19.165Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "EventManager.cshtml",
-              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Home\\EventManager.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\EventManager.cshtml",
-              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Home\\EventManager.cshtml",
-              "RelativeToolTip": "Views\\Home\\EventManager.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAYAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-06T18:15:11.3Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAsAAAAAAAAAA==",
+              "Title": "DbInitializer.cs",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Data\\DbInitializer.cs",
+              "RelativeDocumentMoniker": "Data\\DbInitializer.cs",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Data\\DbInitializer.cs",
+              "RelativeToolTip": "Data\\DbInitializer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADUAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-06T18:12:50.42Z",
+              "WhenOpened": "2026-07-20T05:03:40.407Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAAIAAAAAAAAAAADwvxwAAABrAAAAAAAAAA==",
+              "Title": "Assignment1",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Assignment1.csproj",
+              "RelativeDocumentMoniker": "Assignment1.csproj",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Assignment1.csproj",
+              "RelativeToolTip": "Assignment1.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-07-20T04:56:12.549Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\Details.cshtml",
+              "RelativeDocumentMoniker": "Views\\Events\\Details.cshtml",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\Details.cshtml",
+              "RelativeToolTip": "Views\\Events\\Details.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAC4AAABkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-06-06T18:17:44.317Z"
+              "WhenOpened": "2026-07-20T00:41:54.723Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Events\\Create.cshtml",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\Create.cshtml",
+              "RelativeToolTip": "Views\\Events\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-20T00:32:08.239Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EventsController.cs",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Controllers\\EventsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\EventsController.cs",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Controllers\\EventsController.cs",
+              "RelativeToolTip": "Controllers\\EventsController.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwBoAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-19T21:29:27.376Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ManageAttendees.cshtml",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\ManageAttendees.cshtml",
+              "RelativeDocumentMoniker": "Views\\Events\\ManageAttendees.cshtml",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\ManageAttendees.cshtml",
+              "RelativeToolTip": "Views\\Events\\ManageAttendees.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAkAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-19T21:25:41.167Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Program.cs",
-              "RelativeDocumentMoniker": "Program.cs",
-              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Program.cs",
-              "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-06T18:17:33.94Z"
+              "Title": "EventManager.cshtml",
+              "DocumentMoniker": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\EventManager.cshtml",
+              "RelativeDocumentMoniker": "Views\\Events\\EventManager.cshtml",
+              "ToolTip": "C:\\Users\\bianca\\OneDrive - Algonquin College\\School\\Spring 2026\\.NET\\Assignment1\\Views\\Events\\EventManager.cshtml",
+              "RelativeToolTip": "Views\\Events\\EventManager.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACAAAABKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-19T21:24:54.305Z"
             }
           ]
         }

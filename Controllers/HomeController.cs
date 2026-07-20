@@ -1,5 +1,7 @@
+using Assignment1.Data;
 using Assignment1.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace Assignment1.Controllers
@@ -7,38 +9,12 @@ namespace Assignment1.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _context;
 
-        private static List<Event> _events = new List<Event>
-        {
-            new Event
-            {
-                Id = 1,
-                Title = "Tulip Festival",
-                Date = new DateTime(2026, 05, 08),
-                Location = "Commissioners Park",
-                Attendees = new List<Attendee>()
-            },
-            new Event
-            {
-                Id = 2,
-                Title = "Ribfest",
-                Date = new DateTime(2026, 5, 27),
-                Location = "Sparks Street",
-                Attendees = new List<Attendee>()
-            },
-            new Event
-            {
-                Id = 3,
-                Title = "Ferrari Festival",
-                Date = new DateTime(2026, 6, 19),
-                Location = "Preston Street",
-                Attendees = new List<Attendee>()
-            }
-        };
-
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
         {
             _logger = logger;
+            _context = context;
         }
 
         public IActionResult Index()
@@ -53,12 +29,13 @@ namespace Assignment1.Controllers
 
         public IActionResult EventManager()
         {
-            return View(_events);
+            var events = _context.Events.Include(e => e.Attendees).ToList();
+            return View(events);
         }
 
         public IActionResult ManageAttendees(int id)
         {
-            var ev = _events.FirstOrDefault(e => e.Id == id);
+            var ev = _context.Events.Include(e => e.Attendees).FirstOrDefault(e => e.Id == id);
             if (ev == null) return NotFound();
 
             ViewData["EventTitle"] = ev.Title;
@@ -68,12 +45,14 @@ namespace Assignment1.Controllers
         [HttpPost]
         public IActionResult ManageAttendees(int id, string name, string email)
         {
-            var ev = _events.FirstOrDefault(e => e.Id == id);
+            var ev = _context.Events.Include(e => e.Attendees).FirstOrDefault(e => e.Id == id);
             if (ev == null) return NotFound();
 
             if (!string.IsNullOrWhiteSpace(name) && !string.IsNullOrWhiteSpace(email))
             {
-                ev.Attendees.Add(new Attendee { Name = name, Email = email });
+                var attendee = new Attendee { Name = name, Email = email, EventId = id };
+                _context.Attendees.Add(attendee);
+                _context.SaveChanges();
             }
 
             return RedirectToAction("ManageAttendees", new { id });
