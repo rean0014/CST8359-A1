@@ -42,6 +42,9 @@ else
     </table>
 }
 
-<a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit Event</a>
-<a asp-controller="Events" asp-action="Attendees" asp-route-eventId="@Model.Id" class="btn btn-success ms-2">Manage Attendees</a>
+@if (User.IsInRole("Organizer"))
+{
+    <a asp-controller="Events" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit Event</a>
+    <a asp-controller="Events" asp-action="ManageAttendees" asp-route-eventId="@Model.Id" class="btn btn-warning ms-2">Manage Attendees</a>
+}
 <a asp-controller="Events" asp-action="EventManager" class="btn btn-secondary ms-2">Back to List</a>

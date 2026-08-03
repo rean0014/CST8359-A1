@@ -9,6 +9,10 @@ C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Azure.Storage.Blobs.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Azure.Storage.Common.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Humanizer.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Identity.UI.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.AspNetCore.Razor.Language.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Build.dll
@@ -38,7 +42,10 @@ C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.DependencyModel.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Diagnostics.Abstractions.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.FileProviders.Abstractions.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.FileProviders.Embedded.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Hosting.Abstractions.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Identity.Core.dll
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Identity.Stores.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Logging.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Logging.Abstractions.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\PubTmp\Out\Microsoft.Extensions.Options.dll

@@ -4,9 +4,12 @@
     ViewData["Title"] = "Event Manager";
 }
 
-<h1>@ViewData["Title"]</h1><br />
+<h1>@ViewData["Title"]</h1>
 
-<a asp-controller="Events" asp-action="Create" class="btn btn-primary mb-3">Create Event</a>
+@if (User.IsInRole("Organizer"))
+{
+    <a asp-controller="Events" asp-action="Create" class="btn btn-success mb-3">+ Create Event</a>
+}
 
 <table class="table table-striped">
     <thead>
@@ -27,10 +30,16 @@
                 <td>@ev.Location</td>
                 <td>@ev.Attendees.Count</td>
                 <td>
-                    <a asp-controller="Events" asp-action="Details" asp-route-id="@ev.Id">Details</a> |
-                    <a asp-controller="Events" asp-action="Edit" asp-route-id="@ev.Id">Edit</a> |
-                    <a asp-controller="Events" asp-action="Delete" asp-route-id="@ev.Id">Delete</a> |
-                    <a asp-controller="Events" asp-action="ManageAttendees" asp-route-eventId="@ev.Id">Attendees</a>
+                    <a asp-controller="Events" asp-action="Details" asp-route-id="@ev.Id">Details</a>
+                    @if (User.IsInRole("Organizer"))
+                    {
+                        <span> | </span>
+                        <a asp-controller="Events" asp-action="Edit" asp-route-id="@ev.Id">Edit</a>
+                        <span> | </span>
+                        <a asp-controller="Events" asp-action="Delete" asp-route-id="@ev.Id">Delete</a>
+                        <span> | </span>
+                        <a asp-controller="Events" asp-action="ManageAttendees" asp-route-eventId="@ev.Id">Attendees</a>
+                    }
                 </td>
             </tr>
         }

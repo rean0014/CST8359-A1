@@ -1,12 +1,13 @@
 ﻿using Assignment1.Data;
 using Assignment1.Models;
+using Microsoft.AspNetCore.Identity;
 
 namespace Assignment1.Data
 {
     public class DbInitializer
     {
         // Seeds the database with initial data if it is empty
-        public static void Initialize(ApplicationDbContext context)
+        public static async Task Initialize(ApplicationDbContext context, IServiceProvider services)
         {
             // Create the database if it does not exist - hover over the method to read the documentation
             context.Database.EnsureCreated();
@@ -78,6 +79,40 @@ namespace Assignment1.Data
             }
 
             context.SaveChanges();
+            // Seed roles and users
+            var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
+
+            // Create roles if they don't exist
+            if (!await roleManager.RoleExistsAsync("Organizer"))
+                await roleManager.CreateAsync(new IdentityRole("Organizer"));
+
+            if (!await roleManager.RoleExistsAsync("Attendee"))
+                await roleManager.CreateAsync(new IdentityRole("Attendee"));
+
+            // Create Organizer user
+            if (await userManager.FindByEmailAsync("organizer@eventmanager.com") == null)
+            {
+                var organizer = new IdentityUser
+                {
+                    UserName = "organizer@eventmanager.com",
+                    Email = "organizer@eventmanager.com"
+                };
+                await userManager.CreateAsync(organizer, "Organizer@123");
+                await userManager.AddToRoleAsync(organizer, "Organizer");
+            }
+
+            // Create Attendee user
+            if (await userManager.FindByEmailAsync("attendee@eventmanager.com") == null)
+            {
+                var attendee = new IdentityUser
+                {
+                    UserName = "attendee@eventmanager.com",
+                    Email = "attendee@eventmanager.com"
+                };
+                await userManager.CreateAsync(attendee, "Attendee@123");
+                await userManager.AddToRoleAsync(attendee, "Attendee");
+            }
         }
     }
 }

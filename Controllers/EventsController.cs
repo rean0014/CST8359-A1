@@ -1,12 +1,14 @@
 ﻿using Assignment1.Data;
 using Assignment1.Models;
 using Azure.Storage.Blobs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Assignment1.Controllers
 {
     [Route("events")]
+    [Authorize]
     public class EventsController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -19,6 +21,7 @@ namespace Assignment1.Controllers
         }
 
         // GET /events
+        [AllowAnonymous]
         [HttpGet("")]
         public IActionResult EventManager()
         {
@@ -36,6 +39,7 @@ namespace Assignment1.Controllers
         }
 
         // GET /events/create
+        [Authorize(Roles = "Organizer")]
         [HttpGet("create")]
         public IActionResult Create()
         {
@@ -43,6 +47,7 @@ namespace Assignment1.Controllers
         }
 
         // POST /events/create
+        [Authorize(Roles = "Organizer")]
         [HttpPost("create")]
         public async Task<IActionResult> Create(Event model, IFormFile? bannerImage)
         {
@@ -57,6 +62,7 @@ namespace Assignment1.Controllers
         }
 
         // GET /events/edit/1
+        [Authorize(Roles = "Organizer")]
         [HttpGet("edit/{id}")]
         public IActionResult Edit(int id)
         {
@@ -66,6 +72,7 @@ namespace Assignment1.Controllers
         }
 
         // POST /events/edit/1
+        [Authorize(Roles = "Organizer")]
         [HttpPost("edit/{id}")]
         public async Task<IActionResult> Edit(int id, Event model, IFormFile? bannerImage)
         {
@@ -87,6 +94,7 @@ namespace Assignment1.Controllers
         }
 
         // GET /events/delete/1
+        [Authorize(Roles = "Organizer")]
         [HttpGet("delete/{id}")]
         public IActionResult Delete(int id)
         {
@@ -96,6 +104,7 @@ namespace Assignment1.Controllers
         }
 
         // POST /events/delete/1
+        [Authorize(Roles = "Organizer")]
         [HttpPost("delete/{id}")]
         public IActionResult DeleteConfirmed(int id)
         {
@@ -103,10 +112,11 @@ namespace Assignment1.Controllers
             if (ev == null) return NotFound();
             _context.Events.Remove(ev);
             _context.SaveChanges();
-            return RedirectToAction("Index");
+            return RedirectToAction("EventManager");
         }
 
         // GET /events/1/attendees
+        [Authorize(Roles = "Organizer")]
         [HttpGet("{eventId}/attendees")]
         public IActionResult ManageAttendees(int eventId)
         {
@@ -117,6 +127,7 @@ namespace Assignment1.Controllers
         }
 
         // POST /events/1/attendees
+        [Authorize(Roles = "Organizer")]
         [HttpPost("{eventId}/attendees")]
         public IActionResult ManageAttendees(int eventId, string name, string email)
         {
@@ -131,13 +142,14 @@ namespace Assignment1.Controllers
             }
             return RedirectToAction("ManageAttendees", new { eventId });
         }
+
         private async Task<string> UploadBannerAsync(IFormFile? file)
         {
             if (file == null || file.Length == 0)
                 return "";
 
             var connectionString = _configuration["ConnectionStrings:BlobStorage"];
-            var containerClient = new BlobContainerClient(connectionString, "banners");
+            var containerClient = new BlobContainerClient(connectionString, "event-banners");
 
             var fileName = Guid.NewGuid().ToString() + Path.GetExtension(file.FileName);
             var blobClient = containerClient.GetBlobClient(fileName);
@@ -147,5 +159,5 @@ namespace Assignment1.Controllers
 
             return blobClient.Uri.ToString();
         }
-    }    
+    }
 }
