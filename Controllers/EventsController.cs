@@ -1,9 +1,12 @@
 ﻿using Assignment1.Data;
+using Assignment1.Hubs;
 using Assignment1.Models;
 using Azure.Storage.Blobs;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace Assignment1.Controllers
 {
@@ -13,11 +16,13 @@ namespace Assignment1.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly IConfiguration _configuration;
+        private readonly IHubContext<EventHub> _hubContext;
 
-        public EventsController(ApplicationDbContext context, IConfiguration configuration)
+        public EventsController(ApplicationDbContext context, IConfiguration configuration, IHubContext<EventHub> hubContext)
         {
             _context = context;
             _configuration = configuration;
+            _hubContext = hubContext;
         }
 
         // GET /events
@@ -30,6 +35,7 @@ namespace Assignment1.Controllers
         }
 
         // GET /events/details/1
+        [AllowAnonymous]
         [HttpGet("details/{id}")]
         public IActionResult Details(int id)
         {
@@ -54,6 +60,8 @@ namespace Assignment1.Controllers
             if (!string.IsNullOrEmpty(model.Title))
             {
                 model.BannerUrl = await UploadBannerAsync(bannerImage);
+                // Store the Organizer's UserId on the event
+                model.OrganizerUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 _context.Events.Add(model);
                 _context.SaveChanges();
                 return RedirectToAction("EventManager");
@@ -140,6 +148,91 @@ namespace Assignment1.Controllers
                 _context.Attendees.Add(attendee);
                 _context.SaveChanges();
             }
+            return RedirectToAction("ManageAttendees", new { eventId });
+        }
+
+        // POST /events/1/register — self-registration for any logged-in user
+        [HttpPost("{eventId}/register")]
+        public async Task<IActionResult> Register(int eventId)
+        {
+            var ev = _context.Events.Include(e => e.Attendees).FirstOrDefault(e => e.Id == eventId);
+            if (ev == null) return NotFound();
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var userEmail = User.FindFirstValue(ClaimTypes.Email);
+            var userName = User.Identity?.Name ?? userEmail;
+
+            // Prevent duplicate registration
+            var alreadyRegistered = _context.Attendees.Any(a => a.EventId == eventId && a.UserId == userId);
+            if (alreadyRegistered)
+            {
+                TempData["Error"] = "You are already registered for this event.";
+                return RedirectToAction("Details", new { id = eventId });
+            }
+
+            var attendee = new Attendee
+            {
+                Name = userName ?? "Unknown",
+                Email = userEmail ?? "Unknown",
+                EventId = eventId,
+                UserId = userId
+            };
+
+            _context.Attendees.Add(attendee);
+            _context.SaveChanges();
+
+            // Reload attendees for accurate count
+            var attendeeCount = _context.Attendees.Count(a => a.EventId == eventId);
+
+            // Broadcast to all clients viewing this event
+            await _hubContext.Clients.Group($"event-{eventId}")
+                .SendAsync("AttendeeRegistered", attendeeCount, attendee.Name, attendee.Email);
+
+            // Send private notification to the Organizer
+            if (!string.IsNullOrEmpty(ev.OrganizerUserId))
+            {
+                await _hubContext.Clients.User(ev.OrganizerUserId)
+                    .SendAsync("OrganizerNotification", $"{userEmail} just registered for your {ev.Title}.");
+            }
+
+            return RedirectToAction("Details", new { id = eventId });
+        }
+
+        // POST /events/1/unregister — self-unregister for any logged-in user
+        [HttpPost("{eventId}/unregister")]
+        public async Task<IActionResult> Unregister(int eventId)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var attendee = _context.Attendees.FirstOrDefault(a => a.EventId == eventId && a.UserId == userId);
+            if (attendee == null)
+            {
+                TempData["Error"] = "You are not registered for this event.";
+                return RedirectToAction("Details", new { id = eventId });
+            }
+
+            _context.Attendees.Remove(attendee);
+            _context.SaveChanges();
+
+            var attendeeCount = _context.Attendees.Count(a => a.EventId == eventId);
+
+            // Broadcast updated count and name to all clients viewing this event
+            await _hubContext.Clients.Group($"event-{eventId}")
+                .SendAsync("AttendeeUnregistered", attendeeCount, attendee.Name);
+
+            return RedirectToAction("Details", new { id = eventId });
+        }
+
+        // POST /events/1/attendees/2/remove
+        [Authorize(Roles = "Organizer")]
+        [HttpPost("{eventId}/attendees/{attendeeId}/remove")]
+        public IActionResult RemoveAttendee(int eventId, int attendeeId)
+        {
+            var attendee = _context.Attendees.FirstOrDefault(a => a.Id == attendeeId && a.EventId == eventId);
+            if (attendee == null) return NotFound();
+
+            _context.Attendees.Remove(attendee);
+            _context.SaveChanges();
             return RedirectToAction("ManageAttendees", new { eventId });
         }
 

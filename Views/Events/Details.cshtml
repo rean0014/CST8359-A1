@@ -1,7 +1,10 @@
 ﻿@model Assignment1.Models.Event
+@using System.Security.Claims
 
 @{
     ViewData["Title"] = @Model.Title;
+    var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var isRegistered = Model.Attendees.Any(a => a.UserId == userId);
 }
 
 <h1>@Model.Title</h1>
@@ -15,22 +18,47 @@
 <p>@Model.Date.ToString("MMMM dd, yyyy")</p>
 <p>@Model.Location</p>
 
-<h3>Attendees (@Model.Attendees.Count)</h3>
-
-@if (Model.Attendees.Count == 0)
+@* Organizer notification banner — hidden by default, shown via SignalR *@
+@if (User.IsInRole("Organizer"))
 {
-    <p class="text-muted">No attendees yet.</p>
+    <div id="organizer-notification" class="alert alert-info d-none"></div>
 }
-else
+
+@* Error message if already registered *@
+@if (TempData["Error"] != null)
 {
-    <table class="table table-bordered">
+    <div class="alert alert-warning">@TempData["Error"]</div>
+}
+
+@* Self-registration buttons for logged-in non-organizers *@
+@if (User.Identity!.IsAuthenticated && !User.IsInRole("Organizer"))
+{
+    if (isRegistered)
+    {
+        <form asp-controller="Events" asp-action="Unregister" asp-route-eventId="@Model.Id" method="post">
+            <button type="submit" class="btn btn-danger mb-3">Unregister from Event</button>
+        </form>
+    }
+    else
+    {
+        <form asp-controller="Events" asp-action="Register" asp-route-eventId="@Model.Id" method="post">
+            <button type="submit" class="btn btn-success mb-3">Register for Event</button>
+        </form>
+    }
+}
+
+<h3>Attendees (<span id="attendee-count">@Model.Attendees.Count</span>)</h3>
+
+@if (User.Identity!.IsAuthenticated)
+{
+    <table class="table table-bordered" id="attendee-table">
         <thead>
             <tr>
                 <th>Name</th>
                 <th>Email</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody id="attendee-list">
             @foreach (var attendee in Model.Attendees)
             {
                 <tr>
@@ -41,6 +69,10 @@ else
         </tbody>
     </table>
 }
+else
+{
+    <p class="text-muted">Please log in to view attendees.</p>
+}
 
 @if (User.IsInRole("Organizer"))
 {
@@ -48,3 +80,59 @@ else
     <a asp-controller="Events" asp-action="ManageAttendees" asp-route-eventId="@Model.Id" class="btn btn-warning ms-2">Manage Attendees</a>
 }
 <a asp-controller="Events" asp-action="EventManager" class="btn btn-secondary ms-2">Back to List</a>
+
+@section Scripts {
+    <script src="~/lib/signalr/dist/webworker/signalr.js"></script>
+    <script>
+        const eventId = @Model.Id;
+        const isOrganizer = @(User.IsInRole("Organizer") ? "true" : "false");
+
+        // Connect to the SignalR hub
+        const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/eventHub")
+        .build();
+
+        // When a new attendee registers — update count and add row to table
+        connection.on("AttendeeRegistered", (newCount, attendeeName, attendeeEmail) => {
+        document.getElementById("attendee-count").innerText = newCount;
+
+        const tbody = document.getElementById("attendee-list");
+        if (tbody) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${attendeeName}</td><td>${attendeeEmail}</td>`;
+        tbody.appendChild(row);
+        }
+        });
+
+        // When an attendee unregisters — update count only
+        connection.on("AttendeeUnregistered", (newCount, attendeeName) => {
+        document.getElementById("attendee-count").innerText = newCount;
+
+        // Remove the row with the matching attendee name
+        const rows = document.querySelectorAll("#attendee-list tr");
+        rows.forEach(row => {
+        if (row.cells[0] && row.cells[0].innerText === attendeeName) {
+        row.remove();
+        }
+        });
+        });
+
+        // Private notification for Organizers only
+        if (isOrganizer) {
+        connection.on("OrganizerNotification", (message) => {
+        const banner = document.getElementById("organizer-notification");
+        if (banner) {
+        banner.innerText = message;
+        banner.classList.remove("d-none");
+        }
+        });
+        }
+
+        // Start connection and join the event group
+        connection.start()
+        .then(() => {
+        return connection.invoke("JoinEventGroup", eventId.toString());
+        })
+        .catch(err => console.error("SignalR connection error:", err));
+    </script>
+}

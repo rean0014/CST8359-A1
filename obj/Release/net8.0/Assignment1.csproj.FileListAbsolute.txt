@@ -275,3 +275,4 @@ C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\bin\Release\net8.0\Microsoft.Extensions.Identity.Core.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\bin\Release\net8.0\Microsoft.Extensions.Identity.Stores.dll
 C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\obj\Release\net8.0\Assignment1.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\bianca\OneDrive - Algonquin College\School\Spring 2026\.NET\Assignment1\bin\Release\net8.0\libman.json

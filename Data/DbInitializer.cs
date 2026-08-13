@@ -21,47 +21,47 @@ namespace Assignment1.Data
             {
                 new Event
                 {
-                    Title = "World Cup Third Place",
-                    Description = "The third place match of the 2026 FIFA World Cup.",
-                    Date = new DateTime(2026, 07, 18),
-                    Location = "Miami",
+                    Title = "Final Exam Real-Time",
+                    Description = "Final exam for real-time programming course.",
+                    Date = new DateTime(2026, 08, 18),
+                    Location = "Multiple Rooms - TBD",
                     BannerUrl = "",
                     Attendees = new List<Attendee>
                     {
-                        new Attendee { Name = "Kylian Mbappe", Email = "inthelife10@gmail.com" },
-                        new Attendee { Name = "Jude Bellingham", Email = "haalandbff10@gamil.com" }
-                    }
-                },
-                new Event
-                {
-                    Title = "World Cup Final",
-                    Description = "The final match of the 2026 FIFA World Cup.",
-                    Date = new DateTime(2026, 07, 19),
-                    Location = "New Jersey",
-                    BannerUrl = "",
-                    Attendees = new List<Attendee>
-                    {
-                        new Attendee { Name = "Lamine Yamal", Email = "lamine19@gmail.com" },
-                        new Attendee { Name = "Leo Messi", Email = "messi10@gamil.com" }
+                        new Attendee { Name = "Mad Student", Email = "madStu111@hotmail.com" },
+                        new Attendee { Name = "Sad Student", Email = "sadStu222@outlook.com" }
                     }
                 },
                 new Event
                 {
                     Title = "Final Exam .NET",
-                    Description = "Final Exam for .NET course",
+                    Description = "Final exam for .NET course",
                     Date = new DateTime(2026, 08, 20),
                     Location = "WT119",
                     BannerUrl = "",
                     Attendees = new List<Attendee>
                     {
                         new Attendee { Name = "Nervous Student", Email = "nervousStu123@yahoo.com" },
-                        new Attendee { Name = "Sad Student", Email = "sadStu456@hotmail.com" }
+                        new Attendee { Name = "Excited Student", Email = "excitedStu456@gmail.com" }
+                    }
+                },
+                new Event
+                {
+                    Title = "Vancouver Trip",
+                    Description = "Train ride on Via Rail's \"The Canadian\" from Toronto to Vancouver on a 4 day journey across the country.",
+                    Date = new DateTime(2026, 08, 22),
+                    Location = "Vancouver, BC",
+                    BannerUrl = "https://media.irtsociety.com/wp-content/uploads/2020/04/07120324/canadian-train-moose-lake-cropped.jpg",
+                    Attendees = new List<Attendee>
+                    {
+                        new Attendee { Name = "Bianca Reaney", Email = "rean0014@algonquinlive.com" },
+                        new Attendee { Name = "David Lainez", Email = "lain0053@algonquinlive.com" }
                     }
                 },
                 new Event
                 {
                     Title = "3-Year Anniversary",
-                    Description = "lala.",
+                    Description = "lalala, celebration or whatever.",
                     Date = new DateTime(2026, 10, 08),
                     Location = "Wherever",
                     BannerUrl = "",

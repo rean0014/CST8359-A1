@@ -7,7 +7,7 @@
 <h1>@ViewData["Title"] - @Model.Title</h1>
 
 <h4>Sign Up for @(Model.Title)!</h4>
-<form method="post" asp-controller="Events" asp-action="ManageAttendees" asp-route-id="@Model.Id">
+<form method="post" asp-controller="Events" asp-action="ManageAttendees" asp-route-eventId="@Model.Id">
     <div class="mb-3">
         <label for="name" class="form-label">Name</label>
         <input type="text" class="form-control" id="name" name="name" required />
@@ -35,6 +35,7 @@ else
                 <th>ID</th>
                 <th>Name</th>
                 <th>Email</th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -44,6 +45,11 @@ else
                     <td>@(i + 1)</td>
                     <td>@Model.Attendees[i].Name</td>
                     <td>@Model.Attendees[i].Email</td>
+                    <td>
+                        <form method="post" asp-controller="Events" asp-action="RemoveAttendee" asp-route-eventId="@Model.Id" asp-route-attendeeId="@Model.Attendees[i].Id">
+                            <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>

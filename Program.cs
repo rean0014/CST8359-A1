@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Assignment1.Data;
+using Assignment1.Hubs;
 
 namespace Assignment1
 {
@@ -40,6 +41,9 @@ namespace Assignment1
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
+            // Register SignalR
+            builder.Services.AddSignalR();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -65,6 +69,9 @@ namespace Assignment1
 
             // Required for Identity Razor Pages (Login, Register, Logout)
             app.MapRazorPages();
+
+            // Map SignalR Hub endpoint
+            app.MapHub<EventHub>("/eventHub");
 
             // Calling DbInitializer class to seed the database with initial data
             using (var scope = app.Services.CreateScope())
